@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+/*
+ * "Monsoon night on the laterite coast." Ink is a blue-black rather than pure
+ * black — wet basalt, not a void. Brass is the only bright thing on the page.
+ */
+@theme {
+  --color-ink: #0a0f12;
+  --color-ink-raised: #121a1e;
+  --color-ink-line: #1e282d;
+  --color-brass: #c08a3e;
+  --color-brass-lit: #e9c079;
+  --color-verdigris: #4e7c71;
+  --color-shell: #ede7dc;
+  --color-shell-dim: #9aa3a2;
+
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Long, low-drag easing — everything on the site uses one of these two. */
+  --ease-coast: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tide: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-shell);
+    font-family: var(--font-body);
+    font-weight: 350;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Instrument Serif sits tight and low-contrast at large sizes by default. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  /* One focus treatment everywhere, in brass, always visible on the dark ground. */
+  :focus-visible {
+    outline: 2px solid var(--color-brass-lit);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Lenis is off under reduced motion, so let the browser scroll natively. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* The eyebrow label used above every section — a survey stamp, not decoration. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-verdigris);
+  }
+
+  /* Brass underline that wipes in from the left on hover. */
+  .link-wipe {
+    position: relative;
+  }
+  .link-wipe::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.2em;
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-brass);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-coast);
+  }
+  .link-wipe:hover::after,
+  .link-wipe:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Tabular figures for every price, area and coordinate on the site. */
+  .figures {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /*
+   * The two ambient loops live in CSS rather than in Framer Motion. They are
+   * endless and interactive with nothing, so the compositor should own them —
+   * and gating on `no-preference` means a visitor who turns reduced motion on
+   * gets a still page immediately, without a reload.
+   *
+   * Both keyframe sets start and end on the same value, so the loop has no seam.
+   */
+  @keyframes ambient-drift {
+    0%,
+    100% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: scale(1.035) translate3d(-0.9%, 0.6%, 0);
+    }
+  }
+
+  /* Travels down, then holds off-screen briefly so it reads as a pulse. */
+  @keyframes cue-run {
+    0% {
+      transform: translateY(-120%);
+    }
+    72% {
+      transform: translateY(340%);
+    }
+    100% {
+      transform: translateY(340%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Waits out the intro curtain before the first movement. */
+    .ambient-drift {
+      animation: ambient-drift 26s ease-in-out 1.55s infinite;
+    }
+    .cue-run {
+      animation: cue-run 2.8s var(--ease-tide) infinite;
+    }
+  }
+}
+
+/* Lenis needs these two rules to take over the scroll container. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
