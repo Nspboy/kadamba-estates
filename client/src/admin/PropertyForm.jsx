@@ -6,7 +6,7 @@ import { KINDS } from '../site.config.js'
 import { ErrorState, Loading } from '../components/States.jsx'
 
 const field =
-  'w-full border border-ink-line bg-ink-raised px-3 py-2.5 text-sm text-shell ' +
+  'min-h-[44px] w-full border border-ink-line bg-ink-raised px-3 py-2.5 text-base text-shell sm:text-sm ' +
   'transition-colors duration-300 focus:border-brass focus:outline-none'
 
 const BLANK = {
@@ -390,7 +390,7 @@ export function PropertyForm() {
                     }))
                   }
                   disabled={form.images.length === 1}
-                  className="figures border border-ink-line px-3 text-[0.6875rem] tracking-[0.16em] text-shell-dim uppercase hover:border-brass/50 hover:text-shell disabled:opacity-30"
+                  className="figures min-h-[44px] border border-ink-line px-3 py-2.5 text-[0.6875rem] tracking-[0.16em] text-shell-dim uppercase hover:border-brass/50 hover:text-shell disabled:opacity-30 sm:py-0"
                 >
                   Remove
                 </button>
@@ -415,17 +415,17 @@ export function PropertyForm() {
           </p>
         )}
 
-        <div className="flex items-center gap-6 border-t border-ink-line pt-8">
+        <div className="flex flex-col-reverse items-stretch gap-4 border-t border-ink-line pt-8 sm:flex-row sm:items-center sm:gap-6">
           <button
             type="submit"
             disabled={saving}
-            className="figures border border-brass px-6 py-3 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:bg-brass hover:text-ink disabled:opacity-50"
+            className="figures min-h-[48px] border border-brass px-6 py-3 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:bg-brass hover:text-ink disabled:opacity-50"
           >
             {saving ? 'Saving…' : editing ? 'Save changes' : 'Publish listing'}
           </button>
           <Link
             to="/admin/listings"
-            className="figures text-[0.6875rem] tracking-[0.2em] text-shell-dim uppercase hover:text-shell"
+            className="figures py-2 text-center text-[0.6875rem] tracking-[0.2em] text-shell-dim uppercase hover:text-shell sm:text-left"
           >
             Discard
           </Link>
@@ -452,10 +452,12 @@ function Row({ children }) {
 
 function Field({ label, error, hint, wide, children }) {
   return (
-    <label className={`block ${wide ? 'lg:col-span-3' : ''}`}>
-      <span className="eyebrow mb-1.5 flex items-baseline gap-2">
-        {label}
-        {hint && <span className="text-shell-dim/60 normal-case">{hint}</span>}
+    <label className={`block ${wide ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
+      <span className="eyebrow mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span>{label}</span>
+        {hint && (
+          <span className="tracking-[0.06em] text-shell-dim/60 normal-case">{hint}</span>
+        )}
       </span>
       {children}
       {error && <span className="mt-1.5 block text-xs text-brass-lit">{error}</span>}

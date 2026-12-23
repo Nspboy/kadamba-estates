@@ -13,12 +13,10 @@ import { site } from '../site.config.js'
  * The signature element.
  *
  * These listings lie along one stretch of coast, and the order they appear in is
- * the order you'd meet them driving south. The rail makes that literal: a hairline
- * coast, a tick per listing at its true latitude, and a brass marker that travels
- * as you scroll. Whichever listing the marker has reached takes a brass border.
- *
- * The rail is desktop-only — at 375px there is no margin to put it in, and the
- * cards carry the town name themselves.
+ * the order you'd meet them driving south. On desktop the rail makes that literal:
+ * a hairline coast, a tick per listing at its true latitude, and a brass marker
+ * that travels as you scroll. On smaller screens a compact sticky bar echoes the
+ * same north-to-south track above the cards.
  */
 
 const VIEW_W = 56
@@ -32,11 +30,15 @@ const COAST_PATH = `M 34 ${PAD}
   C 19 472, 36 524, 30 592
   C 26 642, 33 662, 31 ${VIEW_H - PAD}`
 
+/** Latitude normalized 0 (north) to 1 (south). */
+function latRatio(lat) {
+  const { northLat, southLat } = site.coast
+  return Math.min(1, Math.max(0, (northLat - lat) / (northLat - southLat)))
+}
+
 /** Latitude to SVG y — the same mapping the ticks and the labels both use. */
 function latToY(lat) {
-  const { northLat, southLat } = site.coast
-  const t = (northLat - lat) / (northLat - southLat)
-  return PAD + Math.min(1, Math.max(0, t)) * (VIEW_H - PAD * 2)
+  return PAD + latRatio(lat) * (VIEW_H - PAD * 2)
 }
 
 export function CoastlineIndex({ items }) {
@@ -46,6 +48,7 @@ export function CoastlineIndex({ items }) {
 
   const markerX = useMotionValue(34)
   const markerY = useMotionValue(PAD)
+  const barProgress = useMotionValue(0)
   const [activeIndex, setActiveIndex] = useState(0)
 
   const { scrollYProgress } = useScroll({
@@ -55,13 +58,15 @@ export function CoastlineIndex({ items }) {
 
   // Ride the actual curve rather than a straight line down the middle.
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    const path = pathRef.current
-    if (!path) return
-
     const t = Math.min(1, Math.max(0, progress))
-    const point = path.getPointAtLength(t * path.getTotalLength())
-    markerX.set(point.x)
-    markerY.set(point.y)
+    barProgress.set(t)
+
+    const path = pathRef.current
+    if (path) {
+      const point = path.getPointAtLength(t * path.getTotalLength())
+      markerX.set(point.x)
+      markerY.set(point.y)
+    }
 
     const next = Math.min(items.length - 1, Math.floor(t * items.length))
     setActiveIndex((current) => (current === next ? current : next))
@@ -69,13 +74,15 @@ export function CoastlineIndex({ items }) {
 
   if (!items.length) return null
 
+  const activeItem = items[activeIndex] ?? items[0]
+
   return (
-    <section className="border-t border-ink-line px-6 py-24 sm:px-10 lg:py-32">
+    <section className="border-t border-ink-line px-5 py-16 sm:px-10 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-14 flex flex-wrap items-end justify-between gap-6">
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 sm:mb-14">
           <div>
             <p className="eyebrow">The coastline</p>
-            <h2 className="mt-3 max-w-xl text-4xl sm:text-5xl lg:text-6xl">
+            <h2 className="mt-3 max-w-xl text-[clamp(2.125rem,8.5vw,2.75rem)] sm:text-5xl lg:text-6xl">
               Nine houses, north <span className="font-display italic">to</span> south
             </h2>
           </div>
@@ -83,7 +90,7 @@ export function CoastlineIndex({ items }) {
         </header>
 
         <div className="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-14">
-          {/* The rail. aria-hidden: the cards already name every town. */}
+          {/* Desktop rail. aria-hidden: the cards already name every town. */}
           <div className="hidden lg:block" aria-hidden="true">
             <div className="sticky top-28">
               <div className="relative h-[34rem]">
@@ -160,15 +167,50 @@ export function CoastlineIndex({ items }) {
             </div>
           </div>
 
-          <div ref={cardsRef} className="grid gap-6 sm:grid-cols-2 sm:gap-8">
-            {items.map((property, i) => (
-              <PropertyCard
-                key={property._id}
-                property={property}
-                active={i === activeIndex}
-                priority={i < 2}
-              />
-            ))}
+          <div>
+            {/* Compact sticky coastline tracker for mobile and tablet. */}
+            <div
+              aria-hidden="true"
+              className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-5 mb-6 flex items-center gap-3.5 border-y border-ink-line bg-ink/92 px-5 py-3 backdrop-blur-lg sm:-mx-10 sm:top-[calc(4.25rem+env(safe-area-inset-top))] sm:mb-8 sm:px-10 lg:hidden"
+            >
+              <span className="figures w-24 shrink-0 truncate text-[0.6875rem] tracking-[0.18em] text-brass-lit uppercase sm:w-28">
+                {activeItem.place.town}
+              </span>
+
+              <div className="relative flex h-4 flex-1 items-center">
+                <div className="h-px w-full bg-ink-line" />
+                <motion.div
+                  className="absolute inset-x-0 h-px origin-left bg-brass/70"
+                  style={{ scaleX: barProgress }}
+                />
+                {items.map((property, i) => (
+                  <span
+                    key={property._id}
+                    style={{ left: `${latRatio(property.place.lat) * 100}%` }}
+                    className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ${
+                      i === activeIndex
+                        ? 'h-2.5 w-2.5 bg-brass-lit shadow-[0_0_0_4px_rgba(192,138,62,0.18)]'
+                        : 'h-1 w-1 bg-shell-dim/45'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <span className="figures shrink-0 text-[0.625rem] tracking-[0.14em] text-shell-dim">
+                {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div ref={cardsRef} className="grid gap-5 sm:grid-cols-2 sm:gap-8">
+              {items.map((property, i) => (
+                <PropertyCard
+                  key={property._id}
+                  property={property}
+                  active={i === activeIndex}
+                  priority={i < 2}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

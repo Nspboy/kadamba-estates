@@ -33,13 +33,15 @@ export function SpecLedger({ property }) {
       {rows.map(([label, value, note]) => (
         <div
           key={label}
-          className="flex items-baseline justify-between gap-4 border-b border-ink-line py-3.5"
+          className="flex items-baseline justify-between gap-4 border-b border-ink-line py-3 sm:py-3.5"
         >
-          <dt className="text-xs tracking-[0.14em] text-shell-dim uppercase">{label}</dt>
-          <dd className="figures text-right text-sm text-shell">
+          <dt className="shrink-0 text-xs tracking-[0.14em] text-shell-dim uppercase">{label}</dt>
+          <dd className="figures min-w-0 text-right text-sm text-shell">
             <span className="capitalize">{value}</span>
             {note && (
-              <span className="ml-2 text-[0.6875rem] text-verdigris lowercase">{note}</span>
+              <span className="block text-[0.6875rem] text-verdigris lowercase sm:ml-2 sm:inline">
+                {note}
+              </span>
             )}
           </dd>
         </div>

@@ -5,7 +5,7 @@ import { INTENTS } from '../site.config.js'
 import { EASE_COAST } from '../lib/motion.js'
 
 const field =
-  'w-full border border-ink-line bg-ink-raised px-3.5 py-3 text-sm text-shell ' +
+  'w-full border border-ink-line bg-ink-raised px-3.5 py-3 text-base text-shell sm:text-sm ' +
   'transition-colors duration-300 placeholder:text-shell-dim/50 hover:border-brass/40 ' +
   'focus:border-brass focus:outline-none'
 
@@ -91,7 +91,7 @@ export function EnquiryForm({ property = null, compact = false }) {
                   onChange={update('intent')}
                   className="peer sr-only"
                 />
-                <span className="figures block border border-ink-line px-3.5 py-1.5 text-[0.6875rem] tracking-[0.18em] uppercase transition-colors duration-300 peer-checked:border-brass peer-checked:text-brass peer-focus-visible:outline-2 peer-focus-visible:outline-brass-lit peer-focus-visible:outline-offset-3 hover:border-brass/40">
+                <span className="figures block border border-ink-line px-3.5 py-2.5 text-[0.6875rem] tracking-[0.16em] uppercase transition-colors duration-300 peer-checked:border-brass peer-checked:text-brass peer-focus-visible:outline-2 peer-focus-visible:outline-brass-lit peer-focus-visible:outline-offset-3 hover:border-brass/40 sm:py-1.5 sm:tracking-[0.18em]">
                   {intent.label}
                 </span>
               </label>
@@ -164,7 +164,7 @@ export function EnquiryForm({ property = null, compact = false }) {
       <button
         type="submit"
         disabled={state === 'sending'}
-        className="figures group relative w-full overflow-hidden border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:text-ink disabled:opacity-50 sm:w-auto"
+        className="figures group relative min-h-[48px] w-full overflow-hidden border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:text-ink disabled:opacity-50 sm:w-auto"
       >
         <span className="absolute inset-0 -translate-y-full bg-brass transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
         <span className="relative">
@@ -178,9 +178,11 @@ export function EnquiryForm({ property = null, compact = false }) {
 function Field({ label, error, hint, children }) {
   return (
     <label className="block">
-      <span className="eyebrow mb-1.5 flex items-baseline gap-2">
-        {label}
-        {hint && <span className="text-shell-dim/60 normal-case">{hint}</span>}
+      <span className="eyebrow mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span>{label}</span>
+        {hint && (
+          <span className="tracking-[0.06em] text-shell-dim/60 normal-case">{hint}</span>
+        )}
       </span>
       {children}
       {error && <span className="mt-1.5 block text-xs text-brass-lit">{error}</span>}

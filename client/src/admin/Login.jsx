@@ -9,7 +9,7 @@ import { EASE_COAST } from '../lib/motion.js'
 import { Loading } from '../components/States.jsx'
 
 const field =
-  'w-full border border-ink-line bg-ink-raised px-3.5 py-3 text-sm text-shell ' +
+  'w-full border border-ink-line bg-ink-raised px-3.5 py-3 text-base text-shell sm:text-sm ' +
   'transition-colors duration-300 focus:border-brass focus:outline-none'
 
 export function Login() {
@@ -42,7 +42,7 @@ export function Login() {
   }
 
   return (
-    <section className="flex min-h-svh items-center justify-center px-6">
+    <section className="flex min-h-svh items-center justify-center px-5 py-10">
       <motion.div
         className="w-full max-w-sm"
         initial={{ opacity: 0, y: 20 }}
@@ -93,7 +93,7 @@ export function Login() {
           <button
             type="submit"
             disabled={sending}
-            className="figures w-full border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:bg-brass hover:text-ink disabled:opacity-50"
+            className="figures min-h-[48px] w-full border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:bg-brass hover:text-ink disabled:opacity-50"
           >
             {sending ? 'Signing in…' : 'Sign in'}
           </button>

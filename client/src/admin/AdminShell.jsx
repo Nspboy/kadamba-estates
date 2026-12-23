@@ -14,22 +14,27 @@ export function AdminShell() {
 
   return (
     <div className="min-h-svh">
-      <header className="border-b border-ink-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-4 px-6 py-5">
-          <Link to="/" className="figures text-xs tracking-[0.3em] text-shell hover:text-brass">
-            {site.wordmark}
-          </Link>
-          <span className="figures text-[0.625rem] tracking-[0.2em] text-verdigris uppercase">
-            Desk
-          </span>
+      <header className="border-b border-ink-line pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 sm:gap-x-8 sm:px-6 sm:py-5">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Link
+              to="/"
+              className="figures py-1 text-xs tracking-[0.26em] text-shell hover:text-brass sm:tracking-[0.3em]"
+            >
+              {site.wordmark}
+            </Link>
+            <span className="figures text-[0.625rem] tracking-[0.2em] text-verdigris uppercase">
+              Desk
+            </span>
+          </div>
 
-          <nav className="flex items-center gap-6">
+          <nav className="order-3 flex w-full items-center gap-6 border-t border-ink-line pt-3 sm:order-2 sm:w-auto sm:border-0 sm:pt-0">
             {tabs.map((tab) => (
               <NavLink
                 key={tab.to}
                 to={tab.to}
                 className={({ isActive }) =>
-                  `figures text-[0.6875rem] tracking-[0.2em] uppercase transition-colors duration-300 ${
+                  `figures py-1 text-[0.6875rem] tracking-[0.2em] uppercase transition-colors duration-300 ${
                     isActive ? 'text-brass' : 'text-shell-dim hover:text-shell'
                   }`
                 }
@@ -39,7 +44,7 @@ export function AdminShell() {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-5">
+          <div className="order-2 ml-auto flex items-center gap-5 sm:order-3">
             <span className="figures hidden text-[0.6875rem] text-shell-dim sm:inline">
               {user?.email}
             </span>
@@ -49,7 +54,7 @@ export function AdminShell() {
                 await logout()
                 navigate('/admin', { replace: true })
               }}
-              className="figures border border-ink-line px-3 py-1.5 text-[0.6875rem] tracking-[0.18em] text-shell-dim uppercase transition-colors duration-300 hover:border-brass/50 hover:text-shell"
+              className="figures min-h-[38px] border border-ink-line px-3 py-1.5 text-[0.6875rem] tracking-[0.18em] text-shell-dim uppercase transition-colors duration-300 hover:border-brass/50 hover:text-shell sm:min-h-0"
             >
               Sign out
             </button>
@@ -57,7 +62,7 @@ export function AdminShell() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-10">
+      <main className="mx-auto max-w-6xl px-4 py-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-10">
         <Outlet />
       </main>
     </div>

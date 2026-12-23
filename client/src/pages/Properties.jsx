@@ -47,16 +47,16 @@ export function Properties() {
 
   return (
     <>
-      <header className="px-6 pt-36 pb-14 sm:px-10 lg:pt-44">
+      <header className="px-5 pt-28 pb-10 sm:px-10 sm:pt-36 sm:pb-14 lg:pt-44">
         <div className="mx-auto max-w-7xl">
           <p className="eyebrow">Everything we hold</p>
-          <h1 className="mt-5 max-w-3xl text-5xl sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 max-w-3xl text-[clamp(2.55rem,11vw,3.5rem)] sm:mt-5 sm:text-6xl lg:text-7xl">
             <SplitLine i={0}>The whole</SplitLine>
             <SplitLine i={1}>
               <span className="font-display italic text-brass">book</span>
             </SplitLine>
           </h1>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed text-shell-dim">
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-shell-dim sm:mt-6">
             Sold listings stay up as price references. Filters are in the address bar, so you can
             send someone exactly what you are looking at.
           </p>
@@ -65,14 +65,14 @@ export function Properties() {
 
       <PropertyFilters value={filters} onChange={apply} total={data?.total ?? 0} />
 
-      <section className="px-6 py-16 sm:px-10">
+      <section className="px-5 py-10 sm:px-10 sm:py-16">
         <div className="mx-auto max-w-7xl">
           {loading && <Loading label="Filtering" />}
           {error && <ErrorState error={error} onRetry={() => apply(filters)} />}
 
           {!loading && !error && (
             <>
-              <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
                 {items.length === 0 ? (
                   <EmptyState onClear={() => apply(DEFAULTS)} />
                 ) : (
@@ -85,14 +85,17 @@ export function Properties() {
               </div>
 
               {data?.pages > 1 && (
-                <nav className="mt-14 flex items-center justify-center gap-2 border-t border-ink-line pt-10">
+                <nav
+                  aria-label="Pagination"
+                  className="mt-12 flex items-center justify-center gap-2 border-t border-ink-line pt-8 sm:mt-14 sm:pt-10"
+                >
                   {Array.from({ length: data.pages }, (_, i) => i + 1).map((n) => (
                     <button
                       key={n}
                       type="button"
                       onClick={() => apply({ ...filters, page: n })}
                       aria-current={n === filters.page ? 'page' : undefined}
-                      className={`figures h-9 w-9 border text-xs transition-colors duration-300 ${
+                      className={`figures h-11 w-11 border text-xs transition-colors duration-300 sm:h-9 sm:w-9 ${
                         n === filters.page
                           ? 'border-brass text-brass'
                           : 'border-ink-line text-shell-dim hover:border-brass/40 hover:text-shell'

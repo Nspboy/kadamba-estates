@@ -85,18 +85,18 @@ function Curtain() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink px-6"
       initial={{ y: 0 }}
       exit={{ y: '-100%' }}
       transition={LIFT}
     >
       <motion.div
-        className="flex flex-col items-center"
+        className="flex flex-col items-center text-center"
         exit={{ y: '38%', opacity: 0 }}
         transition={LIFT}
       >
         <motion.h2
-          className="-mr-[0.22em] flex overflow-hidden text-4xl tracking-[0.22em] sm:text-6xl"
+          className="-mr-[0.18em] flex overflow-hidden text-[clamp(2rem,10vw,2.75rem)] tracking-[0.18em] sm:-mr-[0.22em] sm:text-6xl sm:tracking-[0.22em]"
           initial="hidden"
           animate="shown"
           transition={{ staggerChildren: 0.055, delayChildren: 0.08 }}

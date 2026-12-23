@@ -82,14 +82,14 @@ export function Enquiries() {
 
   return (
     <>
-      <header className="mb-8">
+      <header className="mb-6 sm:mb-8">
         <h1 className="text-3xl">Enquiries</h1>
         <p className="figures mt-1.5 text-xs text-shell-dim">
           {counts.new} waiting on a reply · newest first
         </p>
       </header>
 
-      <div className="mb-8 flex flex-wrap gap-2">
+      <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mb-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {tabs.map((tab) => {
           const active = filter === tab.value
           return (
@@ -98,7 +98,7 @@ export function Enquiries() {
               type="button"
               onClick={() => setFilter(tab.value)}
               aria-pressed={active}
-              className={`figures border px-3.5 py-2 text-[0.6875rem] tracking-[0.18em] uppercase transition-colors duration-300 ${
+              className={`figures min-h-[40px] shrink-0 border px-3.5 py-2 text-[0.6875rem] tracking-[0.18em] uppercase transition-colors duration-300 sm:min-h-0 ${
                 active
                   ? 'border-brass text-brass'
                   : 'border-ink-line text-shell-dim hover:border-brass/40 hover:text-shell'
@@ -132,21 +132,21 @@ export function Enquiries() {
                 transition={{ duration: 0.4, ease: EASE_COAST }}
                 className="overflow-hidden border border-ink-line bg-ink-raised"
               >
-                <article className="p-5 sm:p-6">
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+                <article className="p-4 sm:p-6">
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     <h2 className="text-xl text-shell">{enquiry.name}</h2>
                     <span className="figures text-[0.6875rem] tracking-[0.18em] text-verdigris uppercase">
                       {INTENT_LABEL[enquiry.intent] ?? enquiry.intent}
                     </span>
-                    <span className="figures ml-auto text-[0.6875rem] text-shell-dim">
+                    <span className="figures w-full text-[0.6875rem] text-shell-dim sm:ml-auto sm:w-auto">
                       {formatDateTime(enquiry.createdAt)}
                     </span>
                   </div>
 
-                  <div className="figures mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs">
+                  <div className="figures mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
                     <a
                       href={`mailto:${enquiry.email}`}
-                      className="link-wipe text-shell-dim hover:text-brass"
+                      className="link-wipe break-all text-shell-dim hover:text-brass"
                     >
                       {enquiry.email}
                     </a>
@@ -176,7 +176,7 @@ export function Enquiries() {
                     </p>
                   )}
 
-                  <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-3 border-t border-ink-line pt-4">
+                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-ink-line pt-4">
                     {STATUSES.map((status) => {
                       const current = enquiry.status === status.value
                       return (
@@ -186,7 +186,7 @@ export function Enquiries() {
                           onClick={() => !current && setStatus(enquiry, status.value)}
                           disabled={busy === enquiry._id || current}
                           aria-pressed={current}
-                          className={`figures border px-3 py-1.5 text-[0.625rem] tracking-[0.18em] uppercase transition-colors duration-300 ${
+                          className={`figures min-h-[38px] border px-3 py-2 text-[0.625rem] tracking-[0.18em] uppercase transition-colors duration-300 sm:min-h-0 sm:py-1.5 ${
                             current
                               ? 'border-brass text-brass'
                               : 'border-ink-line text-shell-dim hover:border-brass/40 hover:text-shell disabled:opacity-40'
@@ -201,7 +201,7 @@ export function Enquiries() {
                       type="button"
                       onClick={() => remove(enquiry)}
                       disabled={busy === enquiry._id}
-                      className="figures ml-auto text-[0.625rem] tracking-[0.18em] text-shell-dim uppercase hover:text-brass-lit disabled:opacity-40"
+                      className="figures ml-auto min-h-[38px] px-1 text-[0.625rem] tracking-[0.18em] text-shell-dim uppercase hover:text-brass-lit disabled:opacity-40 sm:min-h-0"
                     >
                       Delete
                     </button>

@@ -88,7 +88,7 @@ function Hero({ property }) {
       </motion.div>
 
       <motion.div
-        className="relative mx-auto w-full max-w-7xl px-6 pt-32 pb-16 sm:px-10 sm:pb-24"
+        className="relative mx-auto w-full max-w-7xl px-5 pt-28 pb-12 sm:px-10 sm:pt-32 sm:pb-24"
         style={{ opacity: copyOpacity }}
       >
         <motion.p
@@ -100,7 +100,7 @@ function Hero({ property }) {
           {site.tagline}
         </motion.p>
 
-        <h1 className="mt-6 max-w-4xl text-[3.25rem] leading-[0.95] sm:text-7xl lg:text-8xl">
+        <h1 className="mt-5 max-w-4xl text-[clamp(2.55rem,11.5vw,3.75rem)] leading-[0.95] sm:mt-6 sm:text-7xl lg:text-8xl">
           <SplitLine i={0} play={play}>
             Houses that
           </SplitLine>
@@ -110,7 +110,7 @@ function Hero({ property }) {
         </h1>
 
         <motion.div
-          className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5"
+          className="mt-8 flex flex-col items-start gap-5 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8"
           initial={{ opacity: 0, y: 14 }}
           animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           transition={{ duration: 1, delay: 0.95 }}
@@ -118,19 +118,25 @@ function Hero({ property }) {
           <MagneticLink
             as={Link}
             to="/properties"
-            className="figures group relative overflow-hidden border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:text-ink"
+            className="figures group relative flex min-h-[48px] w-full items-center justify-center overflow-hidden border border-brass px-6 py-3.5 text-center text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:text-ink sm:inline-flex sm:w-auto"
           >
             <span className="absolute inset-0 -translate-y-full bg-brass transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
             <span className="relative">See the nine</span>
           </MagneticLink>
 
           {property && (
-            <p className="figures text-[0.6875rem] tracking-[0.16em] text-shell-dim uppercase">
-              {formatCoords(property.place)}
-              <span className="mx-3 text-ink-line">/</span>
-              Arabian Sea
-              <span className="mx-3 text-ink-line">/</span>
-              {property.place.distanceToSeaM} m
+            <p className="figures flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] tracking-[0.14em] text-shell-dim uppercase sm:tracking-[0.16em]">
+              <span className="whitespace-nowrap">{formatCoords(property.place)}</span>
+              <span aria-hidden="true" className="hidden text-ink-line sm:inline">
+                /
+              </span>
+              <span className="flex items-center gap-x-3 whitespace-nowrap">
+                <span>Arabian Sea</span>
+                <span aria-hidden="true" className="text-ink-line">
+                  /
+                </span>
+                <span>{property.place.distanceToSeaM} m</span>
+              </span>
             </p>
           )}
         </motion.div>
@@ -177,18 +183,23 @@ function ScrollCue({ play, opacity }) {
 /** Three claims, each one a visitor could hold us to. */
 function Promises() {
   return (
-    <section className="px-6 py-24 sm:px-10 lg:py-32">
+    <section className="px-5 py-16 sm:px-10 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
-        <h2 className="max-w-3xl text-4xl sm:text-5xl lg:text-6xl">
+        <h2 className="max-w-3xl text-[clamp(2.125rem,8.5vw,2.75rem)] sm:text-5xl lg:text-6xl">
           <SplitLineInView i={0}>A small book,</SplitLineInView>
           <SplitLineInView i={1}>
             <span className="font-display italic text-brass">walked</span> end to end
           </SplitLineInView>
         </h2>
 
-        <div className="mt-16 grid gap-10 border-t border-ink-line pt-12 sm:grid-cols-3 sm:gap-8">
+        <div className="mt-10 grid border-t border-ink-line pt-8 sm:mt-16 sm:grid-cols-3 sm:gap-8 sm:pt-12">
           {site.promises.map((promise, i) => (
-            <Reveal key={promise.title} i={i} as="article">
+            <Reveal
+              key={promise.title}
+              i={i}
+              as="article"
+              className="border-b border-ink-line py-6 first:pt-0 last:border-b-0 last:pb-0 sm:border-b-0 sm:py-0"
+            >
               <h3 className="text-2xl text-shell">{promise.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-shell-dim">{promise.body}</p>
             </Reveal>
@@ -215,14 +226,16 @@ function Numbers({ stats }) {
   ]
 
   return (
-    <section className="border-t border-ink-line bg-ink-raised/30 px-6 py-20 sm:px-10">
-      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="border-t border-ink-line bg-ink-raised/30 px-5 py-14 sm:px-10 sm:py-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 sm:gap-10 lg:grid-cols-4">
         {cells.map((cell, i) => (
           <Reveal key={cell.label} i={i}>
-            <p className="text-4xl text-brass sm:text-5xl">
+            <p className="whitespace-nowrap text-[clamp(1.375rem,6.2vw,2.25rem)] leading-none text-brass sm:text-5xl">
               <Counter value={cell.value} format={cell.format} />
             </p>
-            <p className="eyebrow mt-3">{cell.label}</p>
+            <p className="eyebrow mt-2.5 text-[0.625rem] sm:mt-3 sm:text-[0.6875rem]">
+              {cell.label}
+            </p>
           </Reveal>
         ))}
       </div>
@@ -232,28 +245,29 @@ function Numbers({ stats }) {
 
 function Closing() {
   return (
-    <section className="px-6 py-24 sm:px-10 lg:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:gap-20">
+    <section className="px-5 py-16 sm:px-10 sm:py-24 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="eyebrow">Talk to the desk</p>
-          <h2 className="mt-4 text-4xl sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 text-[clamp(2.125rem,8.5vw,2.75rem)] sm:text-5xl lg:text-6xl">
             Tell us the town <span className="font-display italic text-brass">and</span> the
             budget
           </h2>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-shell-dim">
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-shell-dim sm:mt-6">
             We will say honestly whether we have something, and if we do not, roughly what your
             number buys on that stretch this year. No brochure, no drip campaign.
           </p>
-          <div className="mt-8 space-y-1.5 text-sm">
+          <div className="mt-6 space-y-2 text-sm sm:mt-8">
             <a
               href={`mailto:${site.contact.email}`}
-              className="link-wipe block text-shell-dim hover:text-shell"
+              className="link-wipe inline-block py-0.5 text-shell-dim hover:text-shell"
             >
               {site.contact.email}
             </a>
+            <br />
             <a
               href={site.contact.phoneHref}
-              className="link-wipe figures block text-shell-dim hover:text-shell"
+              className="link-wipe figures inline-block py-0.5 text-shell-dim hover:text-shell"
             >
               {site.contact.phone}
             </a>

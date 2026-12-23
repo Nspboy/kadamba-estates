@@ -43,16 +43,16 @@ export function Approach() {
 
   return (
     <>
-      <header className="px-6 pt-36 pb-16 sm:px-10 lg:pt-44">
+      <header className="px-5 pt-28 pb-12 sm:px-10 sm:pt-36 sm:pb-16 lg:pt-44">
         <div className="mx-auto max-w-7xl">
           <p className="eyebrow">How we work</p>
-          <h1 className="mt-5 max-w-4xl text-5xl sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,10.5vw,3.5rem)] sm:mt-5 sm:text-6xl lg:text-7xl">
             <SplitLine i={0}>We would rather</SplitLine>
             <SplitLine i={1}>
               lose the <span className="font-display italic text-brass">sale</span>
             </SplitLine>
           </h1>
-          <p className="mt-8 max-w-xl text-base leading-[1.8] text-shell-dim">
+          <p className="mt-6 max-w-xl text-sm leading-[1.8] text-shell-dim sm:mt-8 sm:text-base">
             {site.name} has sold houses on this coast since {site.founded}. In that time the
             single most expensive mistake we have watched buyers make is falling for a house in
             January and discovering its drainage in July.
@@ -60,7 +60,7 @@ export function Approach() {
         </div>
       </header>
 
-      <section ref={imageRef} className="relative h-[46svh] overflow-hidden sm:h-[62svh]">
+      <section ref={imageRef} className="relative h-[40svh] overflow-hidden sm:h-[62svh]">
         <motion.div className="absolute inset-0 h-[118%] -top-[9%]" style={{ y }}>
           <SmartImage
             src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=2000&q=80"
@@ -72,24 +72,28 @@ export function Approach() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,15,18,0.85)_0%,rgba(10,15,18,0.15)_50%,rgba(10,15,18,0.75)_100%)]" />
       </section>
 
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-5 py-16 sm:px-10 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-7xl">
-          <h2 className="max-w-2xl text-4xl sm:text-5xl">
+          <h2 className="max-w-2xl text-[clamp(2.125rem,8.5vw,2.75rem)] sm:text-5xl">
             <SplitLineInView i={0}>Five steps,</SplitLineInView>
             <SplitLineInView i={1}>
               in <span className="font-display italic text-brass">order</span>
             </SplitLineInView>
           </h2>
 
-          <ol className="mt-16 border-t border-ink-line">
+          <ol className="mt-10 border-t border-ink-line sm:mt-16">
             {STAGES.map((stage, i) => (
               <Reveal key={stage.title} i={i} as="li" className="border-b border-ink-line">
-                <div className="grid gap-4 py-8 sm:grid-cols-[4rem_1fr] sm:gap-8 lg:grid-cols-[6rem_18rem_1fr]">
-                  <p className="figures text-sm text-brass">
+                <div className="grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-2.5 py-6 sm:grid-cols-[4rem_1fr] sm:gap-x-8 sm:py-8 lg:grid-cols-[6rem_18rem_1fr] lg:gap-8">
+                  <p className="figures pt-1 text-sm text-brass">
                     {String(i + 1).padStart(2, '0')}
                   </p>
-                  <h3 className="text-2xl leading-tight text-shell">{stage.title}</h3>
-                  <p className="max-w-xl text-sm leading-[1.85] text-shell-dim">{stage.body}</p>
+                  <h3 className="text-[1.45rem] leading-tight text-shell sm:text-2xl">
+                    {stage.title}
+                  </h3>
+                  <p className="col-start-2 max-w-xl text-sm leading-[1.85] text-shell-dim lg:col-start-3">
+                    {stage.body}
+                  </p>
                 </div>
               </Reveal>
             ))}
@@ -97,19 +101,19 @@ export function Approach() {
         </div>
       </section>
 
-      <section className="border-t border-ink-line px-6 py-24 sm:px-10">
+      <section className="border-t border-ink-line px-5 py-16 sm:px-10 sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <p className="eyebrow">Next</p>
-            <h2 className="mt-4 text-4xl sm:text-5xl">
+            <h2 className="mt-4 text-[clamp(2.125rem,8.5vw,2.75rem)] sm:text-5xl">
               Start with the <span className="font-display italic text-brass">nine</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-shell-dim">
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-shell-dim sm:mt-5">
               Everything we hold is on one page, with the problems written into the listings.
             </p>
             <Link
               to="/properties"
-              className="figures group relative mt-9 inline-block overflow-hidden border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:text-ink"
+              className="figures group relative mt-8 inline-flex min-h-[48px] w-full items-center justify-center overflow-hidden border border-brass px-6 py-3.5 text-xs tracking-[0.22em] text-brass uppercase transition-colors duration-500 hover:text-ink sm:mt-9 sm:w-auto"
             >
               <span className="absolute inset-0 -translate-y-full bg-brass transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
               <span className="relative">See the properties</span>
