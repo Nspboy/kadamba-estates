@@ -212,7 +212,7 @@ function Promises() {
 
 /** Four figures from the database, counted up once. */
 function Numbers({ stats }) {
-  if (!stats) return null
+  if (!stats || stats.listings == null) return null
 
   const cells = [
     { label: 'Listings held', value: stats.listings, format: (n) => String(Math.round(n)) },

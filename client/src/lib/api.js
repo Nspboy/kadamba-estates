@@ -26,14 +26,26 @@ async function request(path, { method = 'GET', body, signal } = {}) {
     throw new ApiError('Cannot reach the server. Is the API running on port 5000?')
   }
 
-  const data = await res.json().catch(() => ({}))
+  const contentType = res.headers.get('content-type') ?? ''
+  const isJson = contentType.includes('application/json')
+
   if (!res.ok) {
+    const data = isJson ? await res.json().catch(() => ({})) : {}
     throw new ApiError(data.error ?? `Request failed (${res.status})`, {
       status: res.status,
       fields: data.fields,
     })
   }
-  return data
+
+  // On static hosts without an API proxy, SPA rewrites return index.html (200 OK).
+  if (!isJson) {
+    throw new ApiError(
+      'Cannot reach the server. The /api backend is not connected for this deployment.',
+      { status: res.status },
+    )
+  }
+
+  return res.json()
 }
 
 /** Drops empty strings and nullish values so they don't become `?kind=` in the URL. */

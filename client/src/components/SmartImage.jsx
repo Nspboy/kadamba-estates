@@ -1,14 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
- * Listing photos are remote, so two things can go wrong: a slow load and a dead
- * URL. Fades in on load; falls back to a laterite-toned gradient on error so a
- * broken image never leaves a white hole in a dark page.
+ * Listing photos are remote, so three things can go wrong: a slow load, a dead
+ * or missing URL, and a cached image finishing before React attaches `onLoad`.
+ * Fades in on load; falls back to a laterite-toned gradient on error or missing
+ * src so a broken image never leaves a blank hole in a dark page.
  */
 export function SmartImage({ src, alt, className = '', sizes, priority = false, ...rest }) {
-  const [state, setState] = useState('loading')
+  const imgRef = useRef(null)
+  const [state, setState] = useState(src ? 'loading' : 'error')
 
-  if (state === 'error') {
+  useEffect(() => {
+    if (!src) {
+      setState('error')
+      return
+    }
+
+    const img = imgRef.current
+    if (img?.complete) {
+      setState(img.naturalWidth > 0 ? 'loaded' : 'error')
+      return
+    }
+
+    setState('loading')
+  }, [src])
+
+  if (!src || state === 'error') {
     return (
       <div
         role="img"
@@ -21,6 +38,7 @@ export function SmartImage({ src, alt, className = '', sizes, priority = false, 
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
       sizes={sizes}
